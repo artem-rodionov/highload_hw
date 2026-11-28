@@ -1,0 +1,5 @@
+rootProject.name = 'hw3-Kafka'
+
+include 'common'
+include 'producer'
+include 'consumer'

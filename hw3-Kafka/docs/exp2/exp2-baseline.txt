@@ -1,0 +1,16 @@
+artem-rodionov 2026-11-29 00:04:31 +03:00
+{
+  "login": "artem-rodionov",
+  "time": "2026-11-29 00:04:31 +03:00",
+  "sink_events": 196173,
+  "users": 24,
+  "dlt_records": 3983,
+  "dlt_unique": 3983,
+  "dlt_unparsed": 0,
+  "duplicates_dropped": 0,
+  "order_violations": 0,
+  "poisoned_in_dlt": 3983,
+  "lost_events": 0,
+  "sink_dlt_overlap": 0,
+  "status": "OK"
+}
