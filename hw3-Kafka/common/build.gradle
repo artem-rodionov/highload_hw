@@ -1,0 +1,22 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'ru.itmo.highload'
+version = '0.0.1-SNAPSHOT'
+description = 'common event model'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(27)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api platform('org.springframework.boot:spring-boot-dependencies:4.2.0')
+    api 'com.fasterxml.jackson.core:jackson-annotations'
+}

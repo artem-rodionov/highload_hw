@@ -1,0 +1,18 @@
+plugins {
+    id 'base'
+}
+
+group = 'ru.itmo.highload'
+version = '0.0.1-SNAPSHOT'
+description = 'hw3-Kafka aggregator'
+
+subprojects {
+    group = 'ru.itmo.highload'
+    version = '0.0.1-SNAPSHOT'
+}
+
+gradle.projectsEvaluated {
+    tasks.named('build') {
+        dependsOn subprojects.collect { it.tasks.named('build') }
+    }
+}
