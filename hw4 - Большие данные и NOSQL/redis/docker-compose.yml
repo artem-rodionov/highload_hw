@@ -1,0 +1,22 @@
+services:
+  build-redis:
+    image: maven:3.9-eclipse-temurin-17
+    working_dir: /src
+    volumes:
+      - ./:/src
+      - m2_cache:/root/.m2
+    command: ["mvn", "-q", "-pl", "redis-load", "-am", "-DskipTests", "package"]
+    restart: "no"
+
+  redis:
+    image: redis:8.12
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf:ro
+
+volumes:
+  redis_data:
+  m2_cache:
