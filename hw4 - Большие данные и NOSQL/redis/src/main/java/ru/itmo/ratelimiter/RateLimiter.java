@@ -14,7 +14,7 @@ public class RateLimiter {
     private final RedisClient client;
     private final long MAX_LIMIT;
     private final long EXPIRE;
-    public static final String KEY = "COUNT";
+//    public static final String KEY = "COUNT";
 
     public RateLimiter(String host, String port, long limit, long secondsToExpire) {
         poolConfig.setMaxTotal(8);
@@ -26,15 +26,15 @@ public class RateLimiter {
         EXPIRE = secondsToExpire;
     }
 
-    public boolean requestIsLimited() {
-            long current = client.incr(KEY);
+    public boolean requestIsLimited(String key) {
+            long current = client.incr(key);
             if (current == 1) {
-                client.expire(KEY, EXPIRE);
+                client.expire(key, EXPIRE);
             }
             return current > MAX_LIMIT;
     }
 
     public void clean() {
-        client.del(KEY);
+        client.flushDB();
     }
 }
